@@ -2,28 +2,33 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f5c52">
 <title>المشتركون والفواتير</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--g:#0f5c52;--g2:#14786b;--bg:#f4f6f5;--line:#e2e6e5;--txt:#1c2321;--muted:#6b7774;--warn:#b45309;--ok:#15803d;--red:#b91c1c}
-body{font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--txt);direction:rtl;line-height:1.5;font-size:15px;padding-bottom:70px}
-header{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:10px 14px;position:sticky;top:0;z-index:20}
+body{font-family:Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);direction:rtl;font-size:15px;line-height:1.5;padding-bottom:165px}
+header{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:10px 14px;position:sticky;top:0;z-index:25}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 header b{font-size:1.05rem}
 header small{display:block;font-size:.7rem;opacity:.85}
-.badge-net{font-size:.68rem;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.2);white-space:nowrap}
-.badge-net.off{background:#b45309}
+.hbtns{display:flex;align-items:center;gap:6px}
+.net{font-size:.68rem;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.22);white-space:nowrap}
+.net.off{background:#b45309}
+.hico{background:rgba(255,255,255,.2);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer}
 main{max-width:920px;margin:0 auto;padding:10px}
-nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:20}
-nav button{flex:1;background:none;border:0;padding:7px 2px;font:inherit;font-size:.72rem;color:var(--muted);cursor:pointer}
-nav button.on{color:var(--g);background:#eaf4f1}
-nav button b{display:block;font-size:1.15rem;font-weight:400}
+/* أزرار التنقل السفلية عائمة فوق شريط نظام الأندرويد */
+nav{position:fixed;bottom:0;right:0;left:0;background:transparent;display:flex;justify-content:center;gap:12px;padding:0 16px calc(50px + env(safe-area-inset-bottom, 0px));z-index:30;pointer-events:none}
+nav button{pointer-events:auto;flex:1;max-width:190px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font:inherit;font-size:.78rem;color:var(--muted);box-shadow:0 4px 16px rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+nav button.on{color:#fff;background:var(--g);border-color:var(--g)}
+nav button b{font-size:1.15rem;font-weight:400}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 h1{font-size:1.15rem;margin-bottom:8px}h2{font-size:1rem;margin-bottom:8px}
 label{display:block;font-size:.76rem;color:var(--muted);margin:6px 0 3px}
-input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
 button.b{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
 button.s{background:#fff;color:var(--g);border:1px solid var(--g);border-radius:9px;padding:6px 10px;font:inherit;font-size:.8rem;cursor:pointer}
 button.d{background:#fdecec;color:var(--red);border:1px solid #f6c9c9;border-radius:9px;padding:6px 10px;font:inherit;font-size:.8rem;cursor:pointer}
@@ -35,9 +40,9 @@ button.d{background:#fdecec;color:var(--red);border:1px solid #f6c9c9;border-rad
 .st .v.w{color:var(--warn)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .muted{color:var(--muted);font-size:.8rem}
-.empty{text-align:center;color:var(--muted);padding:24px;font-size:.9rem}
+.empty{text-align:center;color:var(--muted);padding:24px}
 .hide{display:none!important}
-.searchbar{position:sticky;top:48px;z-index:15;background:var(--bg);padding:6px 0;margin:-6px 0 6px}
+.searchbar{position:sticky;top:52px;z-index:15;background:var(--bg);padding:6px 0;margin:-6px 0 6px}
 .searchwrap{position:relative}
 .searchwrap input{padding-left:38px;font-size:1rem;border:2px solid #bcd7cf;border-radius:12px}
 .searchwrap input:focus{outline:none;border-color:var(--g)}
@@ -47,43 +52,49 @@ button.d{background:#fdecec;color:var(--red);border:1px solid #f6c9c9;border-rad
 .kv{display:flex;justify-content:space-between;font-size:.84rem;padding:1px 0}
 .kv span:first-child{color:var(--muted)}
 .kv.t{border-top:1px dashed var(--line);margin-top:5px;padding-top:5px;font-weight:700;color:var(--g)}
-.pill{display:inline-block;font-size:.68rem;padding:2px 7px;border-radius:99px}
+.pill{font-size:.68rem;padding:2px 7px;border-radius:99px}
 .pill.ok{background:#e7f6ec;color:var(--ok)}.pill.un{background:#fef3e2;color:var(--warn)}
-.toast{position:fixed;top:56px;right:12px;left:12px;z-index:99;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.toast{position:fixed;top:60px;right:12px;left:12px;z-index:99;display:flex;flex-direction:column;gap:6px;pointer-events:none}
 .toast div{background:#14532d;color:#fff;padding:9px 12px;border-radius:10px;font-size:.85rem;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .toast div.err{background:#7f1d1d}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.modal .sheet{background:#fff;width:100%;max-width:700px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px}
+.sheet{background:#fff;width:100%;max-width:700px;max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px 30px}
 .prog{height:8px;background:#e2e6e5;border-radius:99px;overflow:hidden;margin:8px 0}
 .prog i{display:block;height:100%;width:0;background:var(--g);transition:width .2s}
 #print{display:none;background:#fff}
-@media print{body>*{display:none!important}#print{display:block!important}#print .band{background:#0f5c52!important;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:12mm}}
-#print .band{background:#0f5c52;color:#fff;padding:10px 12px;border-radius:6px}
-#print .band .co{font-size:16pt;font-weight:700}
-#print .band .sm{font-size:8.5pt;opacity:.95}
+@media print{body>*{display:none!important}#print{display:block!important}@page{size:A4;margin:12mm}}
+#print .band{background:#0f5c52!important;color:#fff;padding:10px 12px;border-radius:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#print .co{font-size:16pt;font-weight:700}
+#print .sm{font-size:8.5pt;opacity:.95}
 #print .box{border:1px solid #ddd;background:#f8faf9;border-radius:8px;padding:8px 10px;margin:10px 0}
 #print table{font-size:9pt;width:100%;border-collapse:collapse}
 #print th,#print td{border:1px solid #ddd;padding:6px;text-align:right}
 #print th{background:#0f5c52;color:#fff}
 #print .grand{background:#0f5c52;color:#fff;padding:8px 10px;border-radius:6px;display:flex;justify-content:space-between;font-weight:700;margin-top:8px}
-#print .totals{margin-top:8px}
 #print .totals .r{display:flex;justify-content:space-between;border-bottom:1px dotted #ddd;padding:3px 0;font-size:9.5pt}
 #print .foot{margin-top:12px;font-size:8pt;color:#666}
 </style>
 </head>
 <body>
+
 <header>
   <div class="hrow">
     <div><b>المشتركون والفواتير</b><small>بحث فوري — يعمل بدون إنترنت</small></div>
-    <span class="badge-net" id="netBadge">متصل</span>
+    <div class="hbtns">
+      <span class="net" id="netBadge">متصل</span>
+      <button class="hico" id="btnHdrSettings" title="الإعدادات">⚙</button>
+    </div>
   </div>
 </header>
+
 <div class="toast" id="toast"></div>
+
 <main>
+  <!-- الرئيسية / البحث -->
   <section id="v-home">
     <div class="searchbar">
       <div class="searchwrap">
-        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="🔍 ابحث برقم المشترك أو الاسم أو الهاتف...">
+        <input id="q" type="search" autocomplete="off" placeholder="🔍 ابحث برقم المشترك أو الاسم أو الهاتف...">
         <button class="clr hide" id="qclr" aria-label="مسح">✕</button>
       </div>
     </div>
@@ -95,16 +106,22 @@ button.d{background:#fdecec;color:var(--red);border:1px solid #f6c9c9;border-rad
         <button class="s" id="btnSettings">⚙ الإعدادات</button>
       </div>
     </div>
-    <div id="listInfo" class="muted" style="margin:4px 2px 6px"></div>
+    <div id="listInfo" class="muted"></div>
     <div id="listBox"></div>
-    <div class="acts" id="moreWrap" style="justify-content:center;margin:10px 0">
+    <div class="acts" style="justify-content:center;margin-top:10px">
       <button class="s hide" id="moreBtn">عرض المزيد</button>
     </div>
   </section>
+
+  <!-- كشف حساب مشترك -->
   <section id="v-client" class="hide">
-    <div class="acts" style="margin:0 0 8px"><button class="s" id="backBtn">→ رجوع للبحث</button></div>
+    <div class="acts" style="margin-bottom:8px">
+      <button class="s" id="backBtn">→ رجوع للبحث</button>
+    </div>
     <div id="clientBox"></div>
   </section>
+
+  <!-- الإعدادات والنسخ الاحتياطي -->
   <section id="v-settings" class="hide">
     <h1>بيانات الشركة</h1>
     <div class="card">
@@ -116,11 +133,11 @@ button.d{background:#fdecec;color:var(--red);border:1px solid #f6c9c9;border-rad
     </div>
     <h1>النسخ الاحتياطي والاستيراد</h1>
     <div class="card">
-      <p class="muted" style="margin-bottom:8px">تصدير بيانات كل السنوات (JSON) أو استيراد نسخة من تطبيق 2020 القديم.</p>
+      <p class="muted" style="margin-bottom:8px">تصدير كل السنوات (JSON) أو استيراد نسخة قديمة (2020) أو استعادة نسخة.</p>
       <div class="acts">
         <button class="s" id="btnExportJson">📥 تصدير JSON كامل</button>
         <button class="s" id="btnExportCsv">📊 تصدير CSV</button>
-        <button class="b" id="btnImport">📤 استيراد JSON / استعادة</button>
+        <button class="b" id="btnImport">📤 استيراد JSON</button>
         <button class="d" id="btnWipe">🗑 حذف كل البيانات</button>
       </div>
       <input type="file" id="importFile" accept=".json,application/json" class="hide">
@@ -130,13 +147,15 @@ button.d{background:#fdecec;color:var(--red);border:1px solid #f6c9c9;border-rad
       <div class="kv"><span>إجمالي المشتركين</span><span class="num" id="infoClients">-</span></div>
       <div class="kv"><span>إجمالي الفواتير المخزنة</span><span class="num" id="infoRecords">-</span></div>
       <div class="kv"><span>قاعدة البيانات</span><span>IndexedDB (محلية)</span></div>
-      <div class="kv"><span>حالة العمل</span><span id="infoSw">-</span></div>
+      <div class="kv"><span>حالة Service Worker</span><span id="infoSw">-</span></div>
     </div>
   </section>
+
+  <!-- نافذة رفع PDF -->
   <div class="modal hide" id="uploadModal">
     <div class="sheet">
       <h2>رفع كشوف PDF</h2>
-      <p class="muted" style="margin-bottom:8px">اختر حتى 3 ملفات PDF (الكشف الكبير + كشف المتأخرين + كشف ثالث).</p>
+      <p class="muted" style="margin-bottom:8px">اختر حتى 3 ملفات PDF معاً (الكشف الكبير + كشف المتأخرين + كشف ثالث).</p>
       <input type="file" id="pdfFiles" accept="application/pdf" multiple>
       <div id="pdfPick" class="muted" style="margin-top:6px"></div>
       <div class="prog"><i id="progBar"></i></div>
@@ -147,18 +166,882 @@ button.d{background:#fdecec;color:var(--red);border:1px solid #f6c9c9;border-rad
       </div>
     </div>
   </div>
+
+  <!-- نافذة عرض الفاتورة -->
   <div class="modal hide" id="invModal">
     <div class="sheet" id="invSheet"></div>
   </div>
+
   <section id="print"></section>
 </main>
+
 <nav>
   <button data-v="home" class="on"><b>🔍</b>البحث</button>
   <button data-v="settings"><b>⚙</b>الإعدادات</button>
 </nav>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-// ... (كل كود JavaScript الخاص بالتطبيق)
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const AD = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9","۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};
+const toEn = s => String(s || "").replace(/[٠-٩۰-۹]/g, c => AD[c] || c);
+const VAR = {"ی":"ي","ى":"ي","ھ":"ه","ۀ":"ه","ک":"ك","أ":"ا","إ":"ا","آ":"ا","ٱ":"ا","ة":"ه"};
+const norm = s => toEn(s).replace(/[یىھۀکأإآٱة]/g, c => VAR[c] || c).replace(/[\u064B-\u065F\u0670]/g,"").replace(/\u0000/g," ").replace(/[\u200e\u200f]/g,"").trim();
+const nl = s => norm(s).toLowerCase();
+const nf = (v, d = 2) => {
+  if (v == null || v === "") return "-";
+  const f = Number(v);
+  if (!isFinite(f)) return "-";
+  return Math.abs(f - Math.round(f)) < 1e-9
+    ? Math.round(f).toLocaleString("en-US")
+    : f.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+};
+const todayStr = () => new Date().toLocaleDateString("en-GB");
+const d2 = iso => (iso && /^\d{4}-\d{2}-\d{2}/.test(iso)) ? iso.slice(8,10)+"/"+iso.slice(5,7)+"/"+iso.slice(0,4) : (iso || "-");
+const ntok = s => { const m = String(s).replace(/,/g,"").match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; };
+
+function toast(msg, err = false) {
+  const box = $("toast");
+  const d = document.createElement("div");
+  if (err) d.className = "err";
+  d.textContent = msg;
+  box.appendChild(d);
+  setTimeout(() => d.remove(), 4200);
+}
+
+const DEF = {
+  name: "AL-Asimah For Power",
+  phone: "777707971",
+  station: "محطة العاصمة باور",
+  record: "191 - سجل المجموعه عبدالله الزبيري",
+  emg: "770425704-777704402",
+  cmp: "777710042",
+  cur: "ريال",
+  note: "يرجى سداد المبلغ المستحق قبل نهاية الشهر. شكراً لتعاملكم معنا."
+};
+
+let DB, CLI = [], SET = { ...DEF }, curClient = null, curRecs = [], shown = 30, lq = "";
+
+/* ================= IndexedDB ================= */
+function openDB() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open("SubsDB_v2", 1);
+    r.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains("records")) {
+        const s = db.createObjectStore("records", { keyPath: "id" });
+        s.createIndex("by_sub", "sub", { unique: false });
+        s.createIndex("by_period", "pKey", { unique: false });
+      }
+      if (!db.objectStoreNames.contains("clients")) {
+        const cs = db.createObjectStore("clients", { keyPath: "sub" });
+        cs.createIndex("by_name", "nameNorm", { unique: false });
+        cs.createIndex("by_phone", "phone", { unique: false });
+      }
+      if (!db.objectStoreNames.contains("meta")) {
+        db.createObjectStore("meta", { keyPath: "k" });
+      }
+    };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+const tx = (s, m = "readonly") => DB.transaction(s, m).objectStore(s);
+const idbReq = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+const getAll = s => idbReq(tx(s).getAll());
+const getOne = (s, k) => idbReq(tx(s).get(k));
+const putMany = (s, arr) => new Promise((res, rej) => {
+  const t = DB.transaction(s, "readwrite"), o = t.objectStore(s);
+  arr.forEach(v => o.put(v));
+  t.oncomplete = () => res();
+  t.onerror = () => rej(t.error);
+});
+const recsBySub = sub => idbReq(tx("records").index("by_sub").getAll(sub));
+
+/* ================= Parser ================= */
+const MON = {"يناير":1,"فبراير":2,"مارس":3,"ابريل":4,"أبريل":4,"مايو":5,"يونيو":6,"يونيه":6,"يوليو":7,"يوليه":7,"اغسطس":8,"أغسطس":8,"سبتمبر":9,"اكتوبر":10,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12};
+
+function isoDate(s) {
+  const v = toEn(s || "");
+  let m = v.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);
+  if (m) return `${m[1]}-${String(m[2]).padStart(2,"0")}-${String(m[3]).padStart(2,"0")}`;
+  m = v.match(/(?:^|[^\d])(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+  if (m) { let y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; return `${y}-${String(m[2]).padStart(2,"0")}-${String(m[1]).padStart(2,"0")}`; }
+  return "";
+}
+
+function parsePeriod(raw) {
+  const t = norm(raw);
+  const m = t.match(/([^\s\/]+)\s*[\/\-]?\s*(\d{4})/);
+  if (!m) return { period: raw.trim(), pKey: "", month: 0, year: 0, half: 1 };
+  const monName = m[1].replace(/م.*$/,"").trim();
+  const year = +m[2], month = MON[monName] || 0;
+  const hm = t.match(/ف\.?\s*([12])/);
+  const half = hm ? +hm[1] : 1;
+  return {
+    period: month ? `${monName} ${year} (ف.${half})` : raw.trim(),
+    pKey: month ? `${year}-${String(month).padStart(2,"0")}-${half}` : "",
+    month, year, half
+  };
+}
+
+function datesFromPeriod(pKey, month, year, half) {
+  if (!month || !year) return { pFrom: "", pTo: "" };
+  const pad = n => String(n).padStart(2,"0");
+  if (half === 1) return { pFrom: `${year}-${pad(month)}-01`, pTo: `${year}-${pad(month)}-15` };
+  const lastDay = new Date(year, month, 0).getDate();
+  return { pFrom: `${year}-${pad(month)}-16`, pTo: `${year}-${pad(month)}-${pad(lastDay)}` };
+}
+
+function rowsFromTC(tc) {
+  const items = (tc.items || []).filter(it => it.str && it.str.trim());
+  const arr = items.map(it => ({ x: it.transform[4], y: it.transform[5], str: it.str, w: it.width || 0 }));
+  arr.sort((a,b) => b.y - a.y);
+  const rows = [];
+  for (const it of arr) {
+    let r = rows.find(x => Math.abs(x.y - it.y) <= 4);
+    if (!r) { r = { y: it.y, items: [] }; rows.push(r); }
+    r.items.push(it);
+  }
+  rows.forEach(r => {
+    r.items.sort((a,b) => a.x - b.x);
+    r.text = r.items.map(i => i.str).join(" ");
+  });
+  return rows.sort((a,b) => b.y - a.y);
+}
+
+function classifyCol(txt) {
+  const n = norm(txt).replace(/\s+/g,"");
+  if (!n) return null;
+  if (n.includes("المراغة") || n.includes("السابقة") || n.includes("القراءةالسابقة")) return "rPrev";
+  if (n.includes("الحالية")) return "rCur";
+  if (n === "الاستهلاك" || n === "الإستهلاك" || n === "الاستهلاک") return "cons";
+  if (n.includes("قيمةالاستهلاك") || n.includes("قيمةالاسابق") || n === "قيمة") return "consVal";
+  if (n.includes("الرصيد")) return "prevBal";
+  if (n.includes("رسوم")) return "fees";
+  if (n.includes("التسويات")) return "adj";
+  if (n.includes("التسديد") || n.includes("المسدد")) return "paid";
+  if (n.includes("المتاخرات") || n.includes("المتأخرات") || n.includes("المقدم")) return "arrears";
+  if (n.includes("المبلغالمستحق") || n === "المستحق" || n.includes("المطلوب")) return "amount";
+  if (n.includes("عمر") || n.includes("معدة") || n.includes("م.م")) return "age";
+  if (n.includes("الفاقد")) return "loss";
+  if (n.includes("المعلم")) return "mark";
+  if (n === "ب" || n === "م" || n === "1" || n === "رقم") return "b";
+  return null;
+}
+
+function parseBill(rows) {
+  if (!rows || rows.length < 2) return null;
+  const full = rows.map(r => r.text).join("\n");
+  const nfText = norm(full);
+  if (!nfText.includes("المشترك") && !nfText.includes("فاتورة")) return null;
+
+  const rec = {};
+  let m;
+  if ((m = nfText.match(/رقم\s*المشترك\s*[\/:\-]?\s*(\d{4,})/))) rec.sub = m[1];
+  else if ((m = nfText.match(/رقم\s*الاشتراك\s*[\/:\-]?\s*(\d{4,})/))) rec.sub = m[1];
+  else if ((m = nfText.match(/المشترك\s*[\/:\-]?\s*(\d{4,})/))) rec.sub = m[1];
+  else if ((m = full.match(/\b(191\d{3,})\b/))) rec.sub = m[1];
+  if (!rec.sub) return null;
+
+  if ((m = nfText.match(/(?:إسم|اسم)\s*المشترك\s*[\/:\-]?\s*([^\n]+)/))) {
+    rec.name = m[1].split(/الجوار|الوار|العنوان|هاتف|التعرفة|الفاز|رقم/)[0].replace(/[\/\-]+\s*$/,"").trim();
+  }
+
+  if ((m = nfText.match(/هاتف\s*المشترك\s*[\/:\-]?\s*(\d{7,})/))) rec.phone = m[1];
+  else if ((m = nfText.match(/(\d{7,})\s*\/?\s*هاتف\s*المشترك/))) rec.phone = m[1];
+  else if ((m = full.match(/\b(7[0137]\d{7})\b/))) rec.phone = m[1];
+
+  if ((m = nfText.match(/رقم\s*العداد\s*[\/:\-]?\s*(\d+)/))) rec.meter = m[1];
+  if ((m = nfText.match(/خط\s*السير\s*[\/:\-]?\s*(\d+)/))) rec.line = m[1];
+  if ((m = nfText.match(/العنوان\s*[\/:\-]?\s*([^\n]+)/))) rec.address = m[1].split(/التعرفة|الفاز|رقم/)[0].replace(/[\/\-]+\s*$/,"").trim();
+  if ((m = nfText.match(/التعرفة\s*[\/:\-]?\s*([^\n]+)/))) rec.tariff = m[1].split(/الفاز|العنوان/)[0].trim();
+  if ((m = nfText.match(/تاريخ\s*الإصدار\s*[\/:\-]?\s*(\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2})/))) rec.issue = isoDate(m[1]);
+
+  if ((m = nfText.match(/للفترة\s*([^\n]+)/))) {
+    const p = parsePeriod(m[1]);
+    rec.period = p.period; rec.pKey = p.pKey;
+    const dd = datesFromPeriod(p.pKey, p.month, p.year, p.half);
+    rec.pFrom = dd.pFrom; rec.pTo = dd.pTo;
+  } else {
+    rec.period = ""; rec.pKey = "";
+  }
+
+  const dl = nfText.split("\n").find(x => x.includes("من تاريخ")) || "";
+  const ds = [...dl.matchAll(/(\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2})/g)].map(x => isoDate(x[1])).filter(Boolean);
+  if (ds.length >= 2) {
+    let [a, b] = ds;
+    if (a > b) [a, b] = [b, a];
+    rec.pFrom = a; rec.pTo = b;
+  }
+
+  let vals = {};
+  const hi = [];
+  rows.forEach((row, i) => {
+    const t = norm(row.text).replace(/\s+/g,"");
+    let c = 0;
+    ["السابقة","الحالية","الاستهلاك","الرصيد","التسديد","المتاخرات","المستحق","رسوم"].forEach(k => { if (t.includes(k)) c++; });
+    if (c >= 3) hi.push(i);
+  });
+
+  if (hi.length) {
+    const h0 = hi[0];
+    let h1 = h0;
+    while (hi.includes(h1 + 1)) h1++;
+    const cols = [];
+    for (let i = h0; i <= h1; i++) {
+      for (const it of rows[i].items) {
+        const k = classifyCol(it.str);
+        if (k) cols.push({ k, x: it.x });
+      }
+    }
+    const dataRows = [];
+    for (let i = h1 + 1; i < Math.min(rows.length, h1 + 7); i++) {
+      const t = norm(rows[i].text);
+      if (t.includes("المطلوب") || /Bill\s+\d+/i.test(rows[i].text)) break;
+      const tk = [];
+      for (const it of rows[i].items) {
+        const ms = it.str.match(/-?\d[\d,]*(?:\.\d+)?/g);
+        if (ms) ms.forEach(x => tk.push({ x: it.x, v: ntok(x) }));
+      }
+      if (tk.length) dataRows.push(tk);
+    }
+    dataRows.forEach((tk, ri) => {
+      for (const t of tk) {
+        if (t.v == null) continue;
+        let best = null, bd = 1e9;
+        for (const c of cols) {
+          const d = Math.abs(c.x - t.x);
+          if (d < bd) { bd = d; best = c; }
+        }
+        if (!best) continue;
+        const k = best.k;
+        if (k === "adj" || (k === "paid" && ri > 0 && t.v < 0)) {
+          vals.adj = (vals.adj || 0) + t.v;
+        } else if (["amount","rPrev","rCur","cons","consVal","prevBal","fees","paid","arrears"].includes(k)) {
+          if (vals[k] === undefined || ri === 0) vals[k] = t.v;
+        }
+      }
+    });
+  }
+
+  /* Fallback: ordered left-to-right numbers + arithmetic check */
+  if (vals.amount == null || vals.rPrev == null || vals.rCur == null || vals.cons == null) {
+    const startIdx = hi.length ? hi[hi.length - 1] + 1 : 0;
+    const dataNums = [];
+    for (let i = startIdx; i < rows.length; i++) {
+      const t = norm(rows[i].text);
+      if (t.includes("المطلوب") || /Bill\s+\d+/i.test(rows[i].text)) break;
+      const nums = [];
+      for (const it of rows[i].items) {
+        const ms = it.str.match(/-?\d[\d,]*(?:\.\d+)?/g);
+        if (ms) ms.forEach(x => nums.push(ntok(x)));
+      }
+      if (nums.length >= 8) dataNums.push(nums);
+      if (dataNums.length >= 2) break;
+    }
+    if (dataNums.length) {
+      const n1 = dataNums[0], n2 = dataNums[1] || [];
+      let adjSum = 0;
+      if (n2.length >= 4 && n2.some(x => x !== 0)) adjSum = n2[0] || 0;
+
+      const candA = n1.length >= 14 ? {
+        amount: n1[0], arrears: n1[2], paid: n1[5], adj: adjSum || n1[7],
+        prevBal: n1[8], consVal: n1[9], cons: n1[10], rCur: n1[12], rPrev: n1[13]
+      } : null;
+      const candB = n1.length >= 14 ? {
+        rPrev: n1[0], rCur: n1[1], cons: n1[3], consVal: n1[4], prevBal: n1[5],
+        fees: n1[6], paid: n1[7], arrears: n1[11], amount: n1[13], adj: adjSum
+      } : null;
+
+      const score = c => {
+        if (!c) return 1e9;
+        let s = 0;
+        if (c.rPrev != null && c.rCur != null && c.cons != null)
+          s += Math.min(200, Math.abs((c.rCur - c.rPrev) - c.cons) * 10);
+        if (c.amount != null && c.prevBal != null && c.consVal != null)
+          s += Math.min(200, Math.abs((c.prevBal + c.consVal + (c.fees||0) - (c.paid||0) - (c.adj||0)) - c.amount));
+        return s;
+      };
+      const pick = (candA && candB) ? (score(candA) <= score(candB) ? candA : candB) : (candA || candB);
+      if (pick) {
+        for (const k in pick) if (vals[k] === undefined && pick[k] !== undefined) vals[k] = pick[k];
+      }
+    }
+  }
+
+  if (vals.cons == null && vals.rCur != null && vals.rPrev != null) vals.cons = vals.rCur - vals.rPrev;
+  if (vals.amount == null && vals.prevBal != null && vals.consVal != null)
+    vals.amount = vals.prevBal + vals.consVal + (vals.fees || 0) - (vals.paid || 0) - (vals.adj || 0);
+  if (vals.amount == null) return null;
+
+  Object.assign(rec, {
+    rPrev: vals.rPrev ?? null, rCur: vals.rCur ?? null, cons: vals.cons ?? null,
+    consVal: vals.consVal ?? null, prevBal: vals.prevBal ?? null, fees: vals.fees ?? 0,
+    paid: vals.paid ?? null, adj: vals.adj ?? 0, arrears: vals.arrears ?? 0, amount: vals.amount
+  });
+  return rec;
+}
+
+function splitBills(rows) {
+  const out = [];
+  let cur = [];
+  for (const row of rows) {
+    const t = norm(row.text);
+    if (cur.length > 8 && (/تاريخ\s*الإصدار/.test(t) || /Asimah\s*For\s*Power/i.test(row.text))) {
+      out.push(cur); cur = [];
+    }
+    cur.push(row);
+    if (/Bill\s+\d+\s+of\s+\d+/i.test(row.text)) {
+      out.push(cur); cur = [];
+    }
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+function parsePageRows(rows) {
+  const out = [];
+  for (const ch of splitBills(rows)) {
+    const r = parseBill(ch);
+    if (r) out.push(r);
+  }
+  return out;
+}
+
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+async function readPdf(file, cb) {
+  if (!window.pdfjsLib) throw new Error("مكتبة PDF غير متاحة — تأكد من الاتصال أول مرة");
+  const buf = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+  const out = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const page = await pdf.getPage(p);
+    const tc = await page.getTextContent();
+    out.push(...parsePageRows(rowsFromTC(tc)));
+    if (cb) cb(p, pdf.numPages);
+    if (p % 3 === 0) await new Promise(r => setTimeout(r, 0));
+  }
+  return out;
+}
+
+/* ================= Upsert & Clients ================= */
+async function upsertBatch(records) {
+  if (!records.length) return 0;
+  const put = [], aff = new Set();
+  for (const r of records) {
+    const sub = String(r.sub || "").trim();
+    if (!sub) continue;
+    const pk = r.pKey || r.period || ((r.pFrom || "") + "_" + (r.pTo || ""));
+    const id = sub + "|" + pk;
+    const row = { id, sub, period: r.period || "", pKey: r.pKey || "", pFrom: r.pFrom || "", pTo: r.pTo || "", issue: r.issue || "", rPrev: r.rPrev, rCur: r.rCur, cons: r.cons, consVal: r.consVal, prevBal: r.prevBal, fees: r.fees, paid: r.paid, adj: r.adj, arrears: r.arrears, amount: r.amount ?? 0, status: "unpaid" };
+    for (const k of ["name","phone","address","meter","line","tariff"]) {
+      if (r[k]) row[k] = r[k];
+    }
+    put.push(row);
+    aff.add(sub);
+  }
+  for (let i = 0; i < put.length; i += 400) {
+    await putMany("records", put.slice(i, i + 400));
+  }
+  await updateClientsFor([...aff]);
+  return put.length;
+}
+
+async function updateClientsFor(subs) {
+  const cl = [];
+  for (const sub of subs) {
+    const rs = await recsBySub(sub);
+    if (!rs.length) continue;
+    rs.sort((a,b) => (b.pFrom || b.pKey || "").localeCompare(a.pFrom || a.pKey || ""));
+    let name="", phone="", address="", meter="", line="", tariff="";
+    for (const x of rs) {
+      if (!name && x.name) name = x.name;
+      if (!phone && x.phone) phone = x.phone;
+      if (!address && x.address) address = x.address;
+      if (!meter && x.meter) meter = x.meter;
+      if (!line && x.line) line = x.line;
+      if (!tariff && x.tariff) tariff = x.tariff;
+    }
+    const total = rs.reduce((a,x) => a + (+x.amount || 0), 0);
+    const unpaid = rs.filter(x => x.status !== "paid").reduce((a,x) => a + (+x.amount || 0), 0);
+    cl.push({ sub, name, nameNorm: nl(name), phone, address, meter, line, tariff, recCount: rs.length, total, unpaid, lastPeriod: rs[0].period || "" });
+  }
+  if (cl.length) await putMany("clients", cl);
+}
+
+async function recalcAll() {
+  const rs = await getAll("records"), mp = new Map();
+  for (const r of rs) {
+    if (!mp.has(r.sub)) mp.set(r.sub, []);
+    mp.get(r.sub).push(r);
+  }
+  const cl = [];
+  for (const [sub, arr] of mp) {
+    arr.sort((a,b) => (b.pFrom || b.pKey || "").localeCompare(a.pFrom || a.pKey || ""));
+    let name="", phone="", address="", meter="", line="", tariff="";
+    for (const r of arr) {
+      if (!name && r.name) name = r.name;
+      if (!phone && r.phone) phone = r.phone;
+      if (!address && r.address) address = r.address;
+      if (!meter && r.meter) meter = r.meter;
+      if (!line && r.line) line = r.line;
+      if (!tariff && r.tariff) tariff = r.tariff;
+    }
+    const total = arr.reduce((a,r) => a + (+r.amount || 0), 0);
+    const unpaid = arr.filter(r => r.status !== "paid").reduce((a,r) => a + (+r.amount || 0), 0);
+    cl.push({ sub, name, nameNorm: nl(name), phone, address, meter, line, tariff, recCount: arr.length, total, unpaid, lastPeriod: arr[0].period || "" });
+  }
+  await putMany("clients", cl);
+  CLI = cl;
+}
+
+/* ================= Search & Render ================= */
+function filteredClients() {
+  const q = nl(lq);
+  if (!q) return [...CLI].sort((a,b) => (b.recCount || 0) - (a.recCount || 0) || (a.sub || "").localeCompare(b.sub || ""));
+  const words = q.split(/\s+/).filter(Boolean);
+  const scored = [];
+  for (const c of CLI) {
+    const hay = nl(`${c.sub} ${c.name || ""} ${c.phone || ""}`);
+    if (!words.every(w => hay.includes(w))) continue;
+    let score = 0;
+    if (nl(c.sub) === q) score += 1000;
+    else if (nl(c.sub).startsWith(q)) score += 500;
+    else if (nl(c.sub).includes(q)) score += 200;
+    if (c.phone && c.phone.includes(q)) score += 300;
+    if (c.nameNorm === q) score += 400;
+    else if (c.nameNorm.startsWith(q)) score += 150;
+    else if (c.nameNorm.includes(q)) score += 80;
+    scored.push({ c, score });
+  }
+  return scored.sort((a,b) => b.score - a.score).map(x => x.c);
+}
+
+function renderList() {
+  const lb = $("listBox");
+  const list = filteredClients();
+  $("stats").innerHTML = `
+    <div class="st"><div class="k">المشتركون</div><div class="v">${nf(CLI.length)}</div></div>
+    <div class="st"><div class="k">إجمالي المستحق</div><div class="v w">${nf(CLI.reduce((a,c) => a + (+c.unpaid || 0), 0))}</div></div>
+  `;
+  $("listInfo").textContent = lq ? `نتائج البحث: ${list.length} مشترك` : `إجمالي المشتركين: ${list.length}`;
+  if (!list.length) {
+    lb.innerHTML = `<div class="card empty">${lq ? "لا نتائج مطابقة للبحث" : "لا توجد بيانات بعد — اضغط «رفع كشوف PDF» للبدء"}</div>`;
+    $("moreBtn").classList.add("hide");
+    return;
+  }
+  lb.innerHTML = list.slice(0, shown).map(c => `
+    <div class="pcard" data-sub="${esc(c.sub)}">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>${esc(c.name || "بدون اسم")}</b>
+        <span class="num muted">#${esc(c.sub)}</span>
+      </div>
+      ${c.phone ? `<div class="muted">📞 ${esc(c.phone)}</div>` : ""}
+      <div class="kv"><span>الفترات المخزنة</span><span class="num">${c.recCount}</span></div>
+      <div class="kv"><span>إجمالي المستحق</span><span class="num">${nf(c.total)} ${esc(SET.cur)}</span></div>
+      <div class="kv"><span>غير المدفوع</span><span class="num" style="color:#b45309;font-weight:700">${nf(c.unpaid)} ${esc(SET.cur)}</span></div>
+    </div>
+  `).join("");
+  lb.querySelectorAll(".pcard").forEach(e => e.onclick = () => openClient(e.dataset.sub));
+  $("moreBtn").classList.toggle("hide", list.length <= shown);
+  $("moreBtn").textContent = `عرض المزيد (${Math.max(0, list.length - shown)} متبقي)`;
+}
+
+async function openClient(sub) {
+  curClient = CLI.find(c => c.sub === sub) || await getOne("clients", sub);
+  curRecs = await recsBySub(sub);
+  curRecs.sort((a,b) => (b.pFrom || b.pKey || "").localeCompare(a.pFrom || a.pKey || ""));
+  renderClient();
+  showView("client");
+}
+
+function renderClient() {
+  const c = curClient;
+  if (!c) return;
+  const t = k => curRecs.reduce((a,r) => a + (+r[k] || 0), 0);
+  $("clientBox").innerHTML = `
+    <div class="card">
+      <h2>${esc(c.name || "بدون اسم")}</h2>
+      <div class="muted">رقم المشترك: <b>${esc(c.sub)}</b>${c.phone ? " — هاتف: " + esc(c.phone) : ""}</div>
+      ${c.address ? `<div class="muted">العنوان: ${esc(c.address)}</div>` : ""}
+      ${c.meter ? `<div class="muted">العداد: ${esc(c.meter)} ${c.line ? "— خط السير: " + esc(c.line) : ""}</div>` : ""}
+      <div class="grid" style="margin-top:8px">
+        <div class="st"><div class="k">الفترات</div><div class="v">${curRecs.length}</div></div>
+        <div class="st"><div class="k">الاستهلاك</div><div class="v">${nf(t("cons"))}</div></div>
+        <div class="st"><div class="k">قيمة الاستهلاك</div><div class="v">${nf(t("consVal"))}</div></div>
+        <div class="st"><div class="k">المسدد</div><div class="v">${nf(t("paid"))}</div></div>
+        <div class="st"><div class="k">المتأخرات</div><div class="v w">${nf(t("arrears"))}</div></div>
+        <div class="st"><div class="k">المستحق</div><div class="v">${nf(c.total)}</div></div>
+      </div>
+      <div class="acts">
+        <button class="s" onclick="printStmt()">🖨 كشف حساب</button>
+        <button class="s" onclick="shareStmt()">🖼 كشف كصورة</button>
+        <button class="s" onclick="smsStmt()">💬 SMS</button>
+      </div>
+    </div>
+    ${curRecs.map(r => `
+      <div class="pcard" style="cursor:default">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>${esc(r.period || "-")}</b>
+          <span class="pill ${r.status === "paid" ? "ok" : "un"}">${r.status === "paid" ? "مدفوع" : "غير مدفوع"}</span>
+        </div>
+        <div class="muted">${r.pFrom ? d2(r.pFrom) + " ← " + d2(r.pTo) : ""} ${r.issue ? " | إصدار: " + d2(r.issue) : ""}</div>
+        <div class="kv"><span>القراءة</span><span class="num">${nf(r.rPrev)} ← ${nf(r.rCur)}</span></div>
+        <div class="kv"><span>الاستهلاك</span><span class="num">${nf(r.cons)}</span></div>
+        <div class="kv"><span>قيمة الاستهلاك</span><span class="num">${nf(r.consVal)}</span></div>
+        <div class="kv"><span>الرصيد السابق</span><span class="num">${nf(r.prevBal)}</span></div>
+        <div class="kv"><span>المسدد</span><span class="num">${nf(r.paid)}</span></div>
+        ${r.adj ? `<div class="kv"><span>التسويات</span><span class="num">${nf(r.adj)}</span></div>` : ""}
+        <div class="kv"><span>المتأخرات</span><span class="num">${nf(r.arrears)}</span></div>
+        <div class="kv t"><span>المبلغ المستحق</span><span class="num">${nf(r.amount)} ${esc(SET.cur)}</span></div>
+        <div class="acts">
+          <button class="s" onclick="viewInv('${esc(r.id)}')">👁 عرض</button>
+          <button class="s" onclick="shareInv('${esc(r.id)}')">🖼 صورة (واتساب)</button>
+          <button class="s" onclick="smsInv('${esc(r.id)}')">💬 SMS</button>
+          <button class="s" onclick="printInv('${esc(r.id)}')">🖨 طباعة</button>
+        </div>
+      </div>
+    `).join("")}
+  `;
+}
+
+/* ================= Invoice Modal & Print ================= */
+function viewInv(id) {
+  const r = curRecs.find(x => x.id === id);
+  if (!r) return;
+  const s = SET;
+  $("invSheet").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2>فاتورة ${esc(r.period || "")}</h2>
+      <button class="s" onclick="closeModal('invModal')">إغلاق</button>
+    </div>
+    <div class="card">
+      <div class="kv"><span>المشترك</span><b>${esc(r.name || "")} (#${esc(r.sub)})</b></div>
+      <div class="kv"><span>الفترة</span><span>${esc(r.period || "-")}</span></div>
+      <div class="kv"><span>القراءة</span><span class="num">${nf(r.rPrev)} ← ${nf(r.rCur)}</span></div>
+      <div class="kv"><span>الاستهلاك</span><span class="num">${nf(r.cons)}</span></div>
+      <div class="kv"><span>قيمة الاستهلاك</span><span class="num">${nf(r.consVal)}</span></div>
+      <div class="kv"><span>المسدد</span><span class="num">${nf(r.paid)}</span></div>
+      <div class="kv"><span>المتأخرات</span><span class="num">${nf(r.arrears)}</span></div>
+      <div class="kv t"><span>المبلغ المستحق</span><span class="num">${nf(r.amount)} ${esc(s.cur)}</span></div>
+    </div>
+    <div class="acts">
+      <button class="b" onclick="shareInv('${esc(r.id)}')">🖼 مشاركة كصورة</button>
+      <button class="s" onclick="smsInv('${esc(r.id)}')">💬 إرسال SMS</button>
+      <button class="s" onclick="printInv('${esc(r.id)}')">🖨 طباعة</button>
+    </div>
+  `;
+  $("invModal").classList.remove("hide");
+}
+function closeModal(id) { $(id).classList.add("hide"); }
+
+function headerHtml(title, left) {
+  const s = SET;
+  return `<div class="band"><div style="display:flex;justify-content:space-between">
+    <div><div class="co">${esc(s.name)}</div>
+      <div class="sm">${esc(s.station)} - ${esc(s.record)}</div>
+      <div class="sm">الطوارئ: ${esc(s.emg)} | الشكاوى: ${esc(s.cmp)}</div></div>
+    <div style="text-align:left"><div class="co" style="font-size:13pt">${esc(title)}</div>${left}</div>
+  </div></div>`;
+}
+
+function printInv(id) {
+  const r = curRecs.find(x => x.id === id);
+  if (!r) return;
+  const s = SET;
+  $("print").innerHTML = headerHtml("فاتورة كهرباء", `<div class="sm">الفترة: ${esc(r.period || "-")}</div><div class="sm">الإصدار: ${d2(r.issue) || todayStr()}</div>`) + `
+    <div class="box"><div class="row">
+      <div>رقم المشترك: <b>${esc(r.sub)}</b></div><div>الاسم: <b>${esc(r.name || "-")}</b></div>
+      <div>الهاتف: <b>${esc(r.phone || "-")}</b></div><div>العنوان: <b>${esc(r.address || "-")}</b></div>
+      <div>رقم العداد: <b>${esc(r.meter || "-")}</b></div><div>خط السير: <b>${esc(r.line || "-")}</b></div>
+    </div></div>
+    <table><tr><th>القراءة السابقة</th><th>القراءة الحالية</th><th>الاستهلاك</th><th>قيمة الاستهلاك</th><th>المبلغ المستحق</th></tr>
+    <tr><td>${nf(r.rPrev)}</td><td>${nf(r.rCur)}</td><td>${nf(r.cons)}</td><td>${nf(r.consVal)}</td><td><b>${nf(r.amount)} ${esc(s.cur)}</b></td></tr></table>
+    <div class="totals">
+      <div class="r"><span>الرصيد السابق</span><span>${nf(r.prevBal)} ${esc(s.cur)}</span></div>
+      ${r.paid ? `<div class="r"><span>المسدد</span><span>${nf(r.paid)} ${esc(s.cur)}</span></div>` : ""}
+      ${r.adj ? `<div class="r"><span>التسويات</span><span>${nf(r.adj)} ${esc(s.cur)}</span></div>` : ""}
+      <div class="r"><span>المتأخرات</span><span>${nf(r.arrears)} ${esc(s.cur)}</span></div>
+    </div>
+    <div class="grand"><span>الإجمالي المستحق</span><span>${nf(r.amount)} ${esc(s.cur)}</span></div>
+    <div class="foot"><div>${esc(s.note)}</div></div>`;
+  window.print();
+}
+
+function printStmt() {
+  const c = curClient;
+  if (!c) return;
+  const s = SET, t = k => curRecs.reduce((a,r) => a + (+r[k] || 0), 0);
+  $("print").innerHTML = headerHtml("كشف حساب مشترك", `<div class="sm">التاريخ: ${todayStr()}</div>`) + `
+    <div class="box"><div class="row">
+      <div>رقم المشترك: <b>${esc(c.sub)}</b></div><div>الاسم: <b>${esc(c.name || "-")}</b></div>
+      <div>الهاتف: <b>${esc(c.phone || "-")}</b></div><div>العنوان: <b>${esc(c.address || "-")}</b></div>
+    </div></div>
+    <table><tr><th>الفترة</th><th>سابقة</th><th>حالية</th><th>استهلاك</th><th>قيمة</th><th>مسدد</th><th>متأخرات</th><th>المستحق</th></tr>
+    ${curRecs.map(r => `<tr><td>${esc(r.period || "-")}</td><td>${nf(r.rPrev)}</td><td>${nf(r.rCur)}</td><td>${nf(r.cons)}</td><td>${nf(r.consVal)}</td><td>${nf(r.paid)}</td><td>${nf(r.arrears)}</td><td><b>${nf(r.amount)}</b></td></tr>`).join("")}
+    <tr><th>الإجمالي</th><th></th><th></th><th>${nf(t("cons"))}</th><th>${nf(t("consVal"))}</th><th>${nf(t("paid"))}</th><th>${nf(t("arrears"))}</th><th>${nf(t("amount"))}</th></tr></table>
+    <div class="foot"><div>${esc(s.note)}</div></div>`;
+  window.print();
+}
+
+/* ================= Share Image & SMS ================= */
+async function shareCanvas(cv, filename) {
+  try {
+    if (navigator.canShare) {
+      const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+      const file = new File([blob], filename, { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file] });
+        return;
+      }
+    }
+    const a = document.createElement("a");
+    a.href = cv.toDataURL("image/png");
+    a.download = filename;
+    a.click();
+    toast("تم حفظ الصورة");
+  } catch (e) {
+    toast("تعذر المشاركة: " + e.message, true);
+  }
+}
+
+function drawInvoice(r) {
+  const cv = document.createElement("canvas");
+  cv.width = 720; cv.height = 680;
+  const g = cv.getContext("2d"), s = SET;
+  g.fillStyle = "#fff"; g.fillRect(0, 0, 720, 680);
+  g.fillStyle = "#0f5c52"; g.fillRect(0, 0, 720, 100);
+  g.fillStyle = "#fff"; g.font = "bold 24px Tahoma"; g.textAlign = "right";
+  g.fillText(s.name, 700, 42);
+  g.font = "15px Tahoma"; g.fillText(s.station, 700, 70);
+  let y = 145;
+  const row = (k, v) => {
+    g.font = "18px Tahoma"; g.fillStyle = "#6b7774"; g.textAlign = "right"; g.fillText(k, 700, y);
+    g.fillStyle = "#1c2321"; g.textAlign = "left"; g.fillText(v, 20, y);
+    g.strokeStyle = "#e2e6e5"; g.beginPath(); g.moveTo(20, y + 9); g.lineTo(700, y + 9); g.stroke();
+    y += 40;
+  };
+  g.textAlign = "right"; g.font = "bold 22px Tahoma"; g.fillStyle = "#0f5c52";
+  g.fillText("فاتورة كهرباء - " + (r.period || ""), 700, y); y += 40;
+  row("رقم المشترك", r.sub);
+  row("الاسم", r.name || "-");
+  row("القراءة", nf(r.rPrev) + " ← " + nf(r.rCur));
+  row("الاستهلاك", nf(r.cons));
+  row("قيمة الاستهلاك", nf(r.consVal));
+  row("المسدد", nf(r.paid));
+  row("المتأخرات", nf(r.arrears));
+  g.fillStyle = "#0f5c52"; g.fillRect(20, y, 680, 60);
+  g.fillStyle = "#fff"; g.font = "bold 24px Tahoma"; g.textAlign = "right";
+  g.fillText("المبلغ المستحق", 690, y + 38);
+  g.textAlign = "left"; g.fillText(nf(r.amount) + " " + s.cur, 30, y + 38);
+  return cv;
+}
+
+function shareInv(id) {
+  const r = curRecs.find(x => x.id === id);
+  if (r) shareCanvas(drawInvoice(r), "invoice-" + r.sub + ".png");
+}
+
+function smsInv(id) {
+  const r = curRecs.find(x => x.id === id);
+  if (!r) return;
+  const s = SET;
+  const txt = `فاتورة ${s.name}\nالمشترك: ${r.name || ""} (${r.sub})\nالفترة: ${r.period || ""}\nالاستهلاك: ${nf(r.cons)}\nالمستحق: ${nf(r.amount)} ${s.cur}`;
+  const ph = (r.phone || curClient?.phone || "").replace(/\D/g, "");
+  location.href = "sms:" + ph + "?body=" + encodeURIComponent(txt);
+}
+
+function shareStmt() {
+  const c = curClient;
+  if (!c) return;
+  const cv = document.createElement("canvas");
+  cv.width = 720; cv.height = 260 + curRecs.length * 40;
+  const g = cv.getContext("2d"), s = SET;
+  g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+  g.fillStyle = "#0f5c52"; g.fillRect(0, 0, 720, 85);
+  g.fillStyle = "#fff"; g.font = "bold 22px Tahoma"; g.textAlign = "right";
+  g.fillText("كشف حساب - " + s.name, 700, 45);
+  let y = 125;
+  g.fillStyle = "#1c2321"; g.font = "bold 20px Tahoma";
+  g.fillText((c.name || "") + " (#" + c.sub + ")", 700, y); y += 35;
+  g.font = "16px Tahoma";
+  curRecs.forEach(r => {
+    g.fillStyle = "#1c2321"; g.textAlign = "right"; g.fillText(r.period || "-", 700, y);
+    g.textAlign = "left"; g.fillText(nf(r.cons) + " | " + nf(r.amount), 20, y);
+    y += 36;
+  });
+  g.fillStyle = "#0f5c52"; g.fillRect(20, y, 680, 50);
+  g.fillStyle = "#fff"; g.font = "bold 22px Tahoma"; g.textAlign = "right";
+  g.fillText("الإجمالي", 690, y + 34);
+  g.textAlign = "left"; g.fillText(nf(c.total) + " " + s.cur, 30, y + 34);
+  shareCanvas(cv, "statement-" + c.sub + ".png");
+}
+
+function smsStmt() {
+  const c = curClient;
+  if (!c) return;
+  const s = SET;
+  const txt = `كشف حساب ${s.name}\nالمشترك: ${c.name || ""} (${c.sub})\nعدد الفترات: ${curRecs.length}\nالإجمالي: ${nf(c.total)} ${s.cur}`;
+  location.href = "sms:" + (c.phone || "").replace(/\D/g, "") + "?body=" + encodeURIComponent(txt);
+}
+
+/* ================= Backup / Export / Import ================= */
+function exportJson() {
+  getAll("records").then(rs => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ settings: SET, records: rs })], { type: "application/json" }));
+    a.download = "subs-backup.json";
+    a.click();
+  });
+}
+function exportCsv() {
+  getAll("records").then(rs => {
+    const rows = [["رقم المشترك","الاسم","الفترة","من","إلى","سابقة","حالية","استهلاك","قيمة","مسدد","متأخرات","المستحق","هاتف","عداد"]];
+    rs.forEach(r => rows.push([r.sub,r.name,r.period,r.pFrom,r.pTo,r.rPrev,r.rCur,r.cons,r.consVal,r.paid,r.arrears,r.amount,r.phone,r.meter]));
+    const csv = "\ufeff" + rows.map(r => r.map(c => `"${String(c ?? "").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "records.csv";
+    a.click();
+  });
+}
+
+/* ================= Views & Events ================= */
+function showView(v) {
+  document.querySelectorAll("main section").forEach(s => s.classList.add("hide"));
+  const el = $("v-" + v);
+  if (el) el.classList.remove("hide");
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  if (v === "home") renderList();
+  if (v === "settings") fillSettings();
+}
+
+function fillSettings() {
+  ["name","phone","station","record","emg","cmp","cur","note"].forEach(k => $("s_" + k).value = SET[k] || "");
+  getAll("records").then(r => $("infoRecords").textContent = nf(r.length));
+  $("infoClients").textContent = nf(CLI.length);
+  $("infoSw").textContent = ("serviceWorker" in navigator) ? "مدعوم" : "غير مدعوم";
+}
+
+function updateNet() {
+  const e = $("netBadge");
+  e.textContent = navigator.onLine ? "متصل" : "بدون نت";
+  e.classList.toggle("off", !navigator.onLine);
+}
+addEventListener("online", updateNet);
+addEventListener("offline", updateNet);
+
+$("q").oninput = () => {
+  lq = $("q").value.trim();
+  shown = 30;
+  $("qclr").classList.toggle("hide", !lq);
+  renderList();
+};
+$("qclr").onclick = () => {
+  $("q").value = ""; lq = ""; $("qclr").classList.add("hide"); renderList();
+};
+$("moreBtn").onclick = () => { shown += 30; renderList(); };
+$("backBtn").onclick = () => showView("home");
+
+$("btnSettings").onclick = () => showView("settings");
+$("btnBackup").onclick = () => showView("settings");
+$("btnHdrSettings").onclick = () => showView("settings");
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => showView(b.dataset.v));
+
+$("ssave").onclick = () => {
+  ["name","phone","station","record","emg","cmp","cur","note"].forEach(k => SET[k] = $("s_" + k).value.trim());
+  putMany("meta", [{ k: "settings", v: SET }]).then(() => toast("تم حفظ الإعدادات"));
+};
+
+$("btnExportJson").onclick = exportJson;
+$("btnExportCsv").onclick = exportCsv;
+$("btnImport").onclick = () => $("importFile").click();
+
+$("importFile").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    const rs = Array.isArray(d) ? d : (d.records || []);
+    if (!rs.length) throw Error("لا توجد سجلات");
+    let n = 0;
+    for (let i = 0; i < rs.length; i += 300) {
+      n += await upsertBatch(rs.slice(i, i + 300));
+    }
+    await recalcAll();
+    toast("تم استيراد " + n + " سجل");
+    showView("home");
+  } catch (err) {
+    toast("فشل الاستيراد: " + err.message, true);
+  }
+};
+
+$("btnWipe").onclick = async () => {
+  if (!confirm("حذف كل البيانات نهائياً؟")) return;
+  await new Promise(res => {
+    const t = DB.transaction(["records","clients","meta"], "readwrite");
+    t.objectStore("records").clear();
+    t.objectStore("clients").clear();
+    t.objectStore("meta").clear();
+    t.oncomplete = res;
+  });
+  CLI = []; SET = { ...DEF };
+  toast("تم حذف كل البيانات");
+  showView("home");
+};
+
+/* ================= Upload PDF ================= */
+$("btnUpload").onclick = () => $("uploadModal").classList.remove("hide");
+$("btnCloseUpload").onclick = () => $("uploadModal").classList.add("hide");
+$("pdfFiles").onchange = () => {
+  $("pdfPick").textContent = [...$("pdfFiles").files].map(f => f.name).join(" ، ");
+};
+
+$("btnStartParse").onclick = async () => {
+  const fs = [...$("pdfFiles").files].slice(0, 3);
+  if (!fs.length) { toast("اختر ملفات PDF أولاً", true); return; }
+  let tot = 0;
+  for (const f of fs) {
+    $("progTxt").textContent = "قراءة " + f.name + " ...";
+    try {
+      const recs = await readPdf(f, (p, t) => {
+        $("progBar").style.width = Math.round(p / t * 100) + "%";
+        $("progTxt").textContent = `${f.name}: صفحة ${p} من ${t}`;
+      });
+      tot += await upsertBatch(recs);
+    } catch (e) {
+      toast("خطأ في " + f.name + ": " + e.message, true);
+    }
+  }
+  await recalcAll();
+  $("progBar").style.width = "0";
+  $("progTxt").textContent = "";
+  $("pdfFiles").value = "";
+  $("pdfPick").textContent = "";
+  $("uploadModal").classList.add("hide");
+  toast("تم حفظ " + tot + " فاتورة بنجاح");
+  showView("home");
+};
+
+/* ================= Init ================= */
+async function init() {
+  DB = await openDB();
+  const m = await getAll("meta");
+  const st = m.find(x => x.k === "settings");
+  if (st) SET = { ...DEF, ...st.v };
+  CLI = await getAll("clients");
+  if (!CLI.length && (await getAll("records")).length) await recalcAll();
+  updateNet();
+  showView("home");
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+init();
 </script>
 </body>
 </html>
